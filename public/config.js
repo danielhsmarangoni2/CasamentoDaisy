@@ -6,7 +6,7 @@ window.WEDDING_CONFIG = {
   noivos: { primeiro: 'Daisy', segundo: 'Vinícius' },
   data: '2027-05-23',      // Domingo, 23 de maio de 2027 (AAAA-MM-DD)
   hora: '11:00',           // Início da cerimônia, horário de São Paulo
-  horaEntrada: '10:00',    // Chegada dos convidados, horário de São Paulo
+  horaEntrada: '10:30',    // Chegada dos convidados, horário de São Paulo
   local: 'Mansão Victória', // Local da cerimônia e festa
   endereco: 'Rua Orfanato, 440 - Vila Prudente, São Paulo - SP, 03131-010',  // Endereço do local
   mapaUrl: 'https://www.google.com/maps/dir/?api=1&destination=Mans%C3%A3o%20Vict%C3%B3ria%2C%20Rua%20Orfanato%2C%20440%2C%20Vila%20Prudente%2C%20S%C3%A3o%20Paulo%2C%20SP%2C%2003131-010',  // Abre rota no Google Maps

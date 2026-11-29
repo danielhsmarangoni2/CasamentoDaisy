@@ -133,7 +133,7 @@ function settingsFeedback(msg,isError=false){const el=$('#settings-status');el.t
  let inviteGenerated=null,inviteInfo=null,cardReady=false;
  function invitationUrl(token){return new URL('convite-interativo.html?convite='+encodeURIComponent(token),location.href).href;}
  function recipient(info){const main=String(info?.nomePrincipal||info?.nome_principal||'').trim();return main?main+(/\be fam[ií]lia$/i.test(main)?'':' e família'):(info?.familia||'Convidados especiais');}
- function inviteMsg(url){return `Olá! 💗 Daisy e Vinícius convidam você para o nosso casamento, no dia 23/05/2027 na Mansão Victória (Rua Orfanato, 440, Vila Prudente). Entrada dos convidados às 10h e cerimônia às 11h. Este é o seu convite personalizado. Confirme por aqui: ${url}`;}
+ function inviteMsg(url){return `Olá! 💗 Daisy e Vinícius convidam você para o nosso casamento, no dia 23/05/2027 na Mansão Victória (Rua Orfanato, 440, Vila Prudente). Entrada dos convidados às 10h30 e cerimônia às 11h. Este é o seu convite personalizado. Confirme por aqui: ${url}`;}
  async function inviteCall(method='GET',body){
    const client=await loadAPI();const session=(await client.auth.getSession()).data.session;
    if(!session)throw new Error('Faça login novamente.');
@@ -227,7 +227,7 @@ function settingsFeedback(msg,isError=false){const el=$('#settings-status');el.t
    if(!inviteGenerated)return;
    const node=document.createElement('section');node.className='print-invite-only';node.hidden=false;
    const h=document.createElement('h1');h.textContent='Daisy e Vinícius';
-   const p=document.createElement('p');p.textContent=`Convite para ${inviteInfo?.destinatario||'convidados especiais'} • 23 de maio de 2027 • 10h / 11h`; 
+   const p=document.createElement('p');p.textContent=`Convite para ${inviteInfo?.destinatario||'convidados especiais'} • 23 de maio de 2027 • 10h30 / 11h`; 
    const card=$('#admin-invite-card');const img=document.createElement('img');if(cardReady){img.src=card.toDataURL('image/png');img.style.width='100%';img.style.maxWidth='500px';node.append(img);}else{const qr=$('#admin-invite-qr svg')?.cloneNode(true);node.append(h,p);if(qr)node.append(qr);}
    const caption=document.createElement('p');caption.textContent='Acesse seu convite e confirme presença';node.append(caption);
    document.body.append(node);window.print();node.remove();

@@ -6,7 +6,7 @@ Antes de publicar, consulte `GUIA-V4-CONVITES-QR.md`. A versão V4 exige `CONFIG
 
 # Daisy e Vinícius — Versão 2 | LEIA PRIMEIRO
 
-Data: **domingo, 23/05/2027**. Local: **Mansão Victória, Rua Orfanato, 440, Vila Prudente, São Paulo**. **Entrada dos convidados: 10h. Cerimônia: 11h.**
+Data: **domingo, 23/05/2027**. Local: **Mansão Victória, Rua Orfanato, 440, Vila Prudente, São Paulo**. **Entrada dos convidados: 10h30. Cerimônia: 11h.**
 
 ## O que já está implementado no código
 
@@ -19,7 +19,7 @@ Data: **domingo, 23/05/2027**. Local: **Mansão Victória, Rua Orfanato, 440, Vi
 
 ## O que NÃO está ativo ainda
 
-O ZIP **não está publicado** nem conectado às suas contas. Não envia WhatsApp, não processa pagamentos e não salva confirmações/fotos reais sem as configurações. Só confirme pagamento com o registro oficial do Mercado Pago ou do seu banco. Entrada às 10h e cerimônia às 11h já estão configuradas; texto “Nossa história” é Lorem ipsum.
+O ZIP **não está publicado** nem conectado às suas contas. Não envia WhatsApp, não processa pagamentos e não salva confirmações/fotos reais sem as configurações. Só confirme pagamento com o registro oficial do Mercado Pago ou do seu banco. Entrada às 10h30 e cerimônia às 11h já estão configuradas; texto “Nossa história” é Lorem ipsum.
 
 ## Como testar antes de publicar
 

@@ -50,7 +50,7 @@ async function render(canvas,svg,details){
  ctx.fillText('Com muita alegria, convidamos você',380,374);
  ctx.fillText('para celebrar conosco esse dia tão especial.',380,409);
  ctx.fillStyle=pink;font(ctx,29,'bold');ctx.fillText('DOMINGO • 23 DE MAIO DE 2027',380,495);
- ctx.fillStyle=dark;font(ctx,24);ctx.fillText('Entrada dos convidados  •  10h',380,557);
+ ctx.fillStyle=dark;font(ctx,24);ctx.fillText('Entrada dos convidados  •  10h30',380,557);
  ctx.fillText('Início da cerimônia  •  11h',380,601);
  ctx.fillStyle=pink;font(ctx,32,'bold');ctx.fillText('MANSÃO VICTÓRIA',380,679);
  ctx.fillStyle=dark;font(ctx,19);ctx.fillText('Rua Orfanato, 440 • Vila Prudente • São Paulo',380,720);

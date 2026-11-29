@@ -208,7 +208,7 @@
 .rsvp-form[hidden],.invite-entry[hidden]{display:none!important}
 
 
-/* V5.1 · horários confirmados: entrada 10h, cerimônia 11h */
+/* V5.1 · horários confirmados: entrada 10h30, cerimônia 11h */
 .hero-times{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;color:#7b3454;font-size:12px;letter-spacing:.02em;line-height:1.7}
 .hero-times strong{font-weight:700;color:var(--dark);white-space:nowrap}
 .hero-times-separator{color:var(--fuchsia);font-size:11px}
