@@ -25,7 +25,7 @@ if(demo){
  document.getElementById('demo-ribbon').hidden=false;
  // Prévia: o botão leva ao fluxo real do site (convidados e quantidades), com dados fictícios.
  allowConfirm('convite-demo.html?convite=demonstracao#confirmacao');
-}else if(/^[A-Za-z0-9_-]{32}$/.test(token)){
+}else if(/^([A-Za-z0-9_-]{32}|[abcdefghjkmnpqrstuvwxyz23456789]{12})$/.test(token)){
  blockConfirm();status.textContent='Personalizando seu convite…';
  fetch('/.netlify/functions/invite?token='+encodeURIComponent(token),{cache:'no-store'})
   .then(async r=>{const obj=await r.json().catch(()=>({}));if(!r.ok)throw Error(obj.error||'Convite indisponível.');return obj;})
