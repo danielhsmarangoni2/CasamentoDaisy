@@ -133,7 +133,19 @@ function settingsFeedback(msg,isError=false){const el=$('#settings-status');el.t
  let inviteGenerated=null,inviteInfo=null,cardReady=false;
  function invitationUrl(token){return new URL('convite-interativo.html?convite='+encodeURIComponent(token),location.href).href;}
  function recipient(info){const main=String(info?.nomePrincipal||info?.nome_principal||'').trim();return main?main+(/\be fam[ií]lia$/i.test(main)?'':' e família'):(info?.familia||'Convidados especiais');}
- function inviteMsg(url){return `Olá! 💗 Daisy e Vinícius convidam você para o nosso casamento, no dia 23/05/2027 na Mansão Victória (Rua Orfanato, 440, Vila Prudente). Entrada dos convidados às 10h30 e cerimônia às 11h. Este é o seu convite personalizado. Confirme por aqui: ${url}`;}
+ function inviteMsg(destinatario,url){return `Olá, ${destinatario}! 💗
+
+Com muita alegria, convidamos você para celebrar o nosso casamento:
+
+📅 23 de maio de 2027
+📍 Mansão Victória · Rua Orfanato, 440, Vila Prudente
+🕙 Entrada às 10h30 · Cerimônia às 11h
+
+Este é o seu convite personalizado. Confirme sua presença por aqui:
+${url}
+
+Com amor,
+Daisy e Vinícius 💗`;}
  async function inviteCall(method='GET',body){
    const client=await loadAPI();const session=(await client.auth.getSession()).data.session;
    if(!session)throw new Error('Faça login novamente.');
@@ -181,7 +193,7 @@ function settingsFeedback(msg,isError=false){const el=$('#settings-status');el.t
    }catch(error){
      $('#admin-invite-card-status').textContent='Não foi possível gerar a imagem: '+error.message+'. O link abaixo está disponível.';
    }
-   $('#admin-invite-whatsapp').href='https://wa.me/?text='+encodeURIComponent(`Olá, ${inviteInfo.destinatario}! 💗 ${inviteMsg(url)}`);
+   $('#admin-invite-whatsapp').href='https://wa.me/?text='+encodeURIComponent(inviteMsg(inviteInfo.destinatario,url));
    panel.scrollIntoView({behavior:'smooth',block:'nearest'});
  }
  function inviteDemoBase(token){return demo?new URL('convite-interativo.html?demo=1&nome='+encodeURIComponent(inviteInfo?.nomePrincipal||'Daniel'),location.href).href:invitationUrl(token);}
