@@ -1,6 +1,6 @@
 import {json,db,captchaValid,money,textSafe,credenciaisMercadoPago} from './_shared.mjs';
 import {randomUUID} from 'node:crypto';
-const gifts=new Map([[150,'Pizza na primeira semana de casados'],[250,'Sofá para a maratona de séries'],[350,'Passagem para a lua de mel'],[500,'Tijolinho para a casa dos sonhos'],[750,'Kit do “depois eu faço”'],[1000,'Garrafa para a primeira discussão']]);
+const gifts=new Map([[50,'Cafezinho da paciência'],[105,'Travesseiro extra para o casal'],[147,'Ajuda com a fatura do cartão'],[192,'Kit para o primeiro empate'],[258,'Ajuda com a bagunça da mudança'],[306,'Barba feita para o altar'],[350,'Fundo para ouvir conselhos'],[400,'Passagem para um fim de semana a dois']]);
 const safeCheckoutUrl=(raw)=>{try{const u=new URL(raw);return u.protocol==='https:'&&(u.hostname==='mercadopago.com.br'||u.hostname.endsWith('.mercadopago.com.br')||u.hostname==='mercadopago.com'||u.hostname.endsWith('.mercadopago.com'))?u.href:null}catch{return null}};
 export default async (request)=>{
  if(request.method!=='POST')return json({error:'Método não permitido'},405);
