@@ -252,3 +252,14 @@
 
 /* Nome e tipo de cada pessoa no RSVP: tipo em linha separada, sem colar no nome */
 .invite-person small{display:block;font-size:.8rem;opacity:.8;margin-top:2px}
+
+/* Cartão de convidado: checkbox e nome na mesma linha, tipo abaixo do nome */
+label.invite-person{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px}
+label.invite-person input{flex:0 0 20px;margin:0}
+label.invite-person span{flex:1 1 auto}
+label.invite-person small{flex:0 0 100
+/* Cartão de convidado: checkbox e nome na mesma linha, tipo abaixo do nome */
+label.invite-person{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px}
+label.invite-person input{flex:0 0 20px;margin:0}
+label.invite-person span{flex:1 1 auto}
+label.invite-person small{flex:0 0 100%;padding-left:32px}
