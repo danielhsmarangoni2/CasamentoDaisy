@@ -332,6 +332,8 @@
   function visibleInviteForm(value){inviteForm.hidden=!value;inviteEntry.classList.toggle('invite-ready',value);}
   function renderInvite(i){
     currentInvite=i;
+    // Quem chegou pelo link personalizado não precisa digitar o código: o bloco fica oculto.
+    if(inviteQuery){const manual=inviteEntry.querySelector('.invite-manual');if(manual)manual.hidden=true;}
     inviteEntry.querySelector('strong').textContent='Convite de '+(i.nomePrincipal?(i.nomePrincipal+( /\be fam[ií]lia$/i.test(i.nomePrincipal)?'':' e família')):i.familia);
     inviteStatus.textContent='Convidados incluídos: '+i.pessoas.length+' · '+i.maxAdultos+' adulto(s) · '+i.maxCriancas+' criança(s). Selecione quem vai comparecer.';
     if(cfg.prazoConfirmacao && /^\d{4}-\d{2}-\d{2}$/.test(cfg.prazoConfirmacao)){
