@@ -61,3 +61,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--fuchsia);outline-of
 .confirm-petals i:nth-child(odd){background:#c76b9b}
 @keyframes confirmPetal{0%{opacity:0;transform:translateY(0) rotate(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-140px) rotate(160deg)}}
 @media(prefers-reduced-motion:reduce){.minimal-btn.confirm-burst,.confirm-petals i{animation:none!important}}
+
+/* Versículo do convite */
+.minimal-verse{max-width:460px;margin:14px auto;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(14px,2.4vw,17px);line-height:1.55;color:#7a3556;text-align:center}
+.minimal-verse cite{display:block;margin-top:8px;font-style:normal;font-size:.8em;letter-spacing:.08em}
