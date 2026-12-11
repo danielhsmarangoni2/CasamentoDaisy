@@ -249,3 +249,6 @@
   .history-content .eyebrow{text-align:center}
   .history-content .history-note{text-align:center;font-size:27px;margin-top:10px}
 }
+
+/* Nome e tipo de cada pessoa no RSVP: tipo em linha separada, sem colar no nome */
+.invite-person small{display:block;font-size:.8rem;opacity:.8;margin-top:2px}
