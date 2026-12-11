@@ -58,6 +58,17 @@ function openInvite(){
  schedule(reveal,1750);
 }
 btn.addEventListener('click',openInvite);
+/* Ao confirmar presença: pequena animação de pétalas antes de seguir para o RSVP. */
+confirm.addEventListener('click',function(e){
+ if(reduced||confirm.getAttribute('aria-disabled')==='true'||!confirm.getAttribute('href'))return;
+ e.preventDefault();
+ const url=confirm.href;
+ confirm.classList.add('confirm-burst');
+ const burst=document.createElement('span');burst.className='confirm-petals';burst.setAttribute('aria-hidden','true');
+ for(let i=0;i<8;i++){const p=document.createElement('i');p.style.setProperty('--x',(10+i*11)+'%');p.style.setProperty('--d',(i*0.05)+'s');burst.appendChild(p);}
+ details.appendChild(burst);
+ setTimeout(function(){location.href=url;},650);
+});
 skip.addEventListener('click',reveal);
 document.getElementById('close-envelope').addEventListener('click',()=>{
  clearCinema();processing=false;details.classList.remove('cinema-visible','passagem');
