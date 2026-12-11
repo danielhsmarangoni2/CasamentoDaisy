@@ -319,7 +319,7 @@
     if(p&&p.catch) p.catch(function(){ started=false; });
     evs.forEach(function(t){ document.removeEventListener(t,start,true); });
   }
-  var evs=['pointerdown','touchstart','keydown'];
+  var evs=['pointerdown','touchstart','touchmove','keydown','click','wheel','scroll'];
   evs.forEach(function(t){ document.addEventListener(t,start,{capture:true,passive:true}); });
 })();
 </script>
