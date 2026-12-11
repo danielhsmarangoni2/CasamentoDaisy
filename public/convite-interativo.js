@@ -25,7 +25,7 @@ if(demo){
  document.getElementById('demo-ribbon').hidden=false;
  // Prévia: o botão leva ao fluxo real do site (convidados e quantidades), com dados fictícios.
  allowConfirm('convite-demo.html?convite=demonstracao#confirmacao');
-}else if(/^[A-Za-z0-9_-]{32}$/.test(token)){
+}else if(/^([A-Za-z0-9_-]{32}|[abcdefghjkmnpqrstuvwxyz23456789]{12})$/.test(token)){
  blockConfirm();status.textContent='Personalizando seu convite…';
  fetch('/.netlify/functions/invite?token='+encodeURIComponent(token),{cache:'no-store'})
   .then(async r=>{const obj=await r.json().catch(()=>({}));if(!r.ok)throw Error(obj.error||'Convite indisponível.');return obj;})
@@ -58,6 +58,17 @@ function openInvite(){
  schedule(reveal,1750);
 }
 btn.addEventListener('click',openInvite);
+/* Ao confirmar presença: pequena animação de pétalas antes de seguir para o RSVP. */
+confirm.addEventListener('click',function(e){
+ if(reduced||confirm.getAttribute('aria-disabled')==='true'||!confirm.getAttribute('href'))return;
+ e.preventDefault();
+ const url=confirm.href;
+ confirm.classList.add('confirm-burst');
+ const burst=document.createElement('span');burst.className='confirm-petals';burst.setAttribute('aria-hidden','true');
+ for(let i=0;i<8;i++){const p=document.createElement('i');p.style.setProperty('--x',(10+i*11)+'%');p.style.setProperty('--d',(i*0.05)+'s');burst.appendChild(p);}
+ details.appendChild(burst);
+ setTimeout(function(){location.href=url;},650);
+});
 skip.addEventListener('click',reveal);
 document.getElementById('close-envelope').addEventListener('click',()=>{
  clearCinema();processing=false;details.classList.remove('cinema-visible','passagem');
