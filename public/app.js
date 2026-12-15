@@ -91,6 +91,23 @@
   countdown();
   if (weddingDate) window.setInterval(countdown, 1000);
 
+  // Movimento progressivo na lista de presentes, sem afetar checkout ou acessibilidade.
+  const giftMotionTargets = [$('.contributions-heading'), ...$$('.contribution-grid .contribution-card')].filter(Boolean);
+  if (giftMotionTargets.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    giftMotionTargets.forEach((element, index) => {
+      element.classList.add('gift-motion-ready');
+      if (element.classList.contains('contribution-card')) element.style.setProperty('--gift-delay', `${Math.min((index - 1) * 90, 450)}ms`);
+    });
+    const giftObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-gift-visible');
+        giftObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
+    giftMotionTargets.forEach(element => giftObserver.observe(element));
+  }
+
   // Presentes: integração por links PUBLICOS de pagamento; NUNCA inclua tokens secretos neste site.
   // Ao escolher cartão, o checkout abre na mesma aba para funcionar melhor no Safari/iPhone.
   const giftDialog = $('#gift-dialog');

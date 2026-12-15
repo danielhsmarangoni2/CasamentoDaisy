@@ -263,3 +263,95 @@ label.invite-person{display:flex;flex-direction:row;align-items:center;flex-wrap
 label.invite-person input{flex:0 0 20px;margin:0}
 label.invite-person span{flex:1 1 auto}
 label.invite-person small{flex:0 0 100%;padding-left:32px}
+
+
+/* Presentes com movimento delicado: entrada escalonada, brilho e interação tátil. */
+.contributions-heading.gift-motion-ready,
+.contribution-card.gift-motion-ready {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(.985);
+  transition: opacity .72s ease, transform .82s cubic-bezier(.2,.72,.24,1), box-shadow .35s ease, border-color .35s ease;
+  transition-delay: var(--gift-delay, 0ms);
+  will-change: opacity, transform;
+}
+.contributions-heading.gift-motion-ready.is-gift-visible,
+.contribution-card.gift-motion-ready.is-gift-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.contribution-card.gift-motion-ready:hover,
+.contribution-card.gift-motion-ready:focus-within {
+  transform: translate3d(0, -7px, 0) scale(1.008);
+  border-color: #c97d9d;
+  box-shadow: 0 18px 42px rgba(106, 24, 65, .14);
+}
+.contribution-art { overflow: hidden; }
+.contribution-art::before {
+  content: '✦';
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: calc(50% - 91px);
+  color: #c17b9f;
+  font-size: 18px;
+  text-shadow: 0 0 13px rgba(200, 30, 118, .5);
+  animation: gift-twinkle 2.8s ease-in-out infinite;
+}
+.contribution-art img {
+  animation: gift-float 4.4s ease-in-out infinite;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), filter .45s ease;
+}
+.contribution-card:nth-child(2n) .contribution-art img { animation-delay: -1.4s; }
+.contribution-card:nth-child(3n) .contribution-art img { animation-delay: -2.7s; }
+.contribution-card:hover .contribution-art img,
+.contribution-card:focus-within .contribution-art img {
+  transform: translateY(-5px) scale(1.055) rotate(-1deg);
+  filter: drop-shadow(0 8px 9px rgba(129, 28, 77, .13));
+}
+.contribution-button {
+  overflow: hidden;
+  position: relative;
+  transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.contribution-button::after {
+  content: '';
+  position: absolute;
+  inset: -30% auto -30% -55%;
+  width: 36%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent);
+  transition: left .55s ease;
+  pointer-events: none;
+}
+.contribution-button:hover,
+.contribution-button:focus-visible {
+  background: #86144f;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(134, 20, 79, .2);
+}
+.contribution-button:hover::after,
+.contribution-button:focus-visible::after { left: 125%; }
+@keyframes gift-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes gift-twinkle {
+  0%, 100% { opacity: .45; transform: scale(.78) rotate(-10deg); }
+  50% { opacity: 1; transform: scale(1.13) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contributions-heading.gift-motion-ready,
+  .contribution-card.gift-motion-ready,
+  .contributions-heading.gift-motion-ready.is-gift-visible,
+  .contribution-card.gift-motion-ready.is-gift-visible,
+  .contribution-card.gift-motion-ready:hover,
+  .contribution-card.gift-motion-ready:focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+  .contribution-art::before,
+  .contribution-art img { animation: none !important; }
+  .contribution-button::after { display: none; }
+}
