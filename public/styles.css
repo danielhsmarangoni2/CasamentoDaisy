@@ -355,3 +355,7 @@ label.invite-person small{flex:0 0 100%;padding-left:32px}
   .contribution-art img { animation: none !important; }
   .contribution-button::after { display: none; }
 }
+
+/* Blocos de presentes com a mesma altura: título, descrição e botão alinhados */
+.contribution-card h3{min-height:2.5em;display:flex;align-items:center;justify-content:center;margin:0 0 6px}
+.contribution-description{min-height:5.1em}
